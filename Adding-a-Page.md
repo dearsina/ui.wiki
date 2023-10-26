@@ -1,5 +1,5 @@
 ## Define a page
-Creating a page always extend the Common Prototype and initiate the page with couple of required fields 
+Creating a page always extends the Common Prototype and initiates the page with a couple of required fields 
 Initiate the page
 
 ```
