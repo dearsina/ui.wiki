@@ -8,15 +8,12 @@ $page = new Page([
    "icon"=>"",
 ]);
 ```
-```
 ### Set Grids or HTML Building blocks.
 Look into the Grids page to see how Grids are created/defined.
-```
 ```
 $page->setGrid([
     "html"=>$this->card()->getHtml(),
   ]);
-```
 ```
 ### Output the page 
 ```
