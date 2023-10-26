@@ -1,4 +1,4 @@
-## How to Setup pages
+## Define a page
 Creating a page always extend the Common Prototype and initiate the page with couple of required fields 
 Initiate the page
 
