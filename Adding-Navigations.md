@@ -82,3 +82,72 @@ $this->levels[2]['items'][] = [
             "children"=>$children,
         ];
 ```
+Within the navigation we then only need to refer to the footer being used:
+```
+public function footer() : array
+{
+		return $this->footers;
+}
+```
+
+### Code Sample
+Once done your code base should look something like so: 
+```
+namespace App\Common\Navigation;
+
+use App\UI\Icon;
+
+/**
+ * Class User
+ * @package App\Common\Navigation
+ */
+class User extends Prototype implements NavigationInterface {
+	public function update() : array
+	{
+//		$this->levels[2]['title'] = "Optional title";
+        $this->companies();
+		return $this->levels;
+	}
+
+    private function companies() : void
+    {
+        $children[] = [
+            "icon" => [
+                "name" => Icon::get("plus"),
+            ],
+            "title" => "Add new",
+            "alt" => "Add new Company",
+            "hash" => [
+                "rel_table" => "client",
+                "action" => "new",
+            ],
+        ];
+        $children[] = [
+            "icon" => [
+                "name" => Icon::get("list"),
+            ],
+            "title" => "All companies",
+            "alt" => "Manage companies",
+            "hash" => [
+                "rel_table" => "client",
+                "action" => "list",
+            ],
+        ];
+        $this->levels[2]['items'][] = [
+            "icon" => Icon::get("building"),
+            "title"=> "Companies",
+            "alt"=>"Manage Companies",
+//            "hash"=>[
+//                "rel_table"=>"client",
+//                "action"=>"new"
+//            ],
+            "children"=>$children,
+        ];
+    }
+
+	public function footer() : array
+	{
+		return $this->footers;
+	}
+}
+```
