@@ -1,5 +1,5 @@
 ## Create a Card
-Cards also extends the Common Prototype and can be created like so:
+A card is a sample of code which lives within a page, cards classes need to extends the Common Prototype, this is how to call cards.
 ```
 $card = new \App\UI\Card\Card([
             "header"=>"",
@@ -9,15 +9,40 @@ $card = new \App\UI\Card\Card([
 
         return $card->getHTML();
 ```
-Sample Example:
+Cards are usually created on a separate file to allow management should the codebase gets long or should we need to manage them individually 
+
+## Code Example:
 ```
-public function searchCompany() : string
+namespace App\Client;
+
+
+use App\UI\Card\Prototype;
+use App\UI\Form\Form;
+
+class Card extends Prototype
+{
+
+    /**
+     * Card to display Company search form
+     * @return string
+     */
+    public function searchCompany() : string
     {
+
+        $form = new Form([
+            "action"=>"search",
+            "rel_table"=>"client",
+            "fields"=> Field::companyNo(),
+        ]);
+
         $card = new \App\UI\Card\Card([
-            "header"=>"Search company",
+            "header"=>"Search",
             "body"=>$form->getHTML(),
-            "footer"=>"Company field is required for the search",
+            "footer"=>"",
         ]);
 
         return $card->getHTML();
     }
+
+}
+```
