@@ -10,7 +10,6 @@ return $card->getHTML();
 ```
 ### BREAKDOWN
 
-
 Cards are usually created on a separate file to allow management should the codebase gets long or should we need to manage them individually 
 
 ## Code Example:
