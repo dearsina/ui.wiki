@@ -2,13 +2,15 @@
 A card is a sample of code which lives within a page, cards classes need to extends the Common Prototype, this is how to call cards.
 ```
 $card = new \App\UI\Card\Card([
-            "header"=>"",
-            "body"=>"",
-            "footer"=>"",
-        ]);
-
-        return $card->getHTML();
+  "header"=>"",
+  "body"=>"",
+  "footer"=>"",
+]);
+return $card->getHTML();
 ```
+### BREAKDOWN
+
+
 Cards are usually created on a separate file to allow management should the codebase gets long or should we need to manage them individually 
 
 ## Code Example:
