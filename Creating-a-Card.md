@@ -8,14 +8,52 @@ $card = new \App\UI\Card\Card([
 ]);
 return $card->getHTML();
 ```
-### BREAKDOWN
-A card consist of the following sections with header and body being required and footer can be omitted, if not needed.
-- header = A title section of the card.
-- body = A body of the card, this can be simple text string or an HTML context.  
-- footer = A section of card which is located at the bottom.
-
 Cards are usually created on a separate file to allow management should the codebase get long or should we need to manage them individually 
 
+## Structure 
+```
+$card = new card([
+	 *    "accent" => "blue",
+	 *    "header" => [
+	 *        "title" => "Sign in to your account.",
+	 *        "buttons" => [[
+	 *            "title" => "Fancy header",
+	 *            "strong" => true,
+	 *            "colour" => "blue"
+	 *        ],[
+	 *            "hash" => "#go/somewhere",
+	 *            "title" => "Go somewhere",
+	 *            "icon" => "fire",
+	 *            "colour" => "red"
+	 *        ]]
+	 *    ],
+	 *    "body" => $form->getHTML(),
+	 *    "footer" => "Don't have an account yet?",
+	 *
+	 *    "id" => "",    //The unique ID of this card div
+	 *    "class" => [],    //Array or string of classes to add to this card div
+	 *    "style" => [],    //Array of overriding styles for the card div
+	 *    "draggable" => bool|[], //Make the card draggable. Can also be an array with custom settings
+	 *    "resizable" => bool|[], //Make the card draggable. Can also be an array with custom settings
+	 *    "script" => "", //Javascript, without the script tag.
+	 *    "header" => [
+	 *        "title" => "",    //If the header is just a string, it's assumed to be this key value
+	 *        "html" => "",
+	 *        "buttons" => [],
+	 *        "button" => []
+	 *    ],
+	 *    "body" => [
+	 *        "html" => "", //If the body is just a string, it's assumed to be this key value
+	 *        "class" => [],
+	 *        "style" => [],
+	 *    ],
+	 *    "footer" => [
+	 *        "html" => "", //If the footer is just a string, it's assumed to be this key value
+	 *        "class" => [],
+	 *        "style" => [],
+	 *    ]
+	 * ]);
+```
 ## Code Example:
 ```
 namespace App\Client;
