@@ -90,7 +90,7 @@ public function footer() : array
 }
 ```
 
-### Code Sample
+## Code Sample
 Once done your code base should look something like so: 
 ```
 namespace App\Common\Navigation;
