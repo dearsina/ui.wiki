@@ -28,7 +28,7 @@ While fields are more like your general form fields with the following parameter
 "required" => true
 ```
 It consists of several parameters you can add such as:
-- Name
+- #### Name
 - Description
 - Value 
 - Type [File, text, number, checkbox, textarea,hidden,dropzone,] and more
