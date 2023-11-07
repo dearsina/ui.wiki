@@ -28,19 +28,66 @@ While fields are more like your general form fields with the following parameter
 "required" => true
 ```
 It consists of several parameters you can add such as:
-- #### Name
-- Description
-- Value 
-- Type [File, text, number, checkbox, textarea,hidden,dropzone,] and more
-- rows [usual for text areas to define the height]
-- required [true or false]
-- id 
-- min and max 
-- multiple [true]
-- options [for select type, and add values also]
-- step
+- Name
 
-and more.
+---- Name is the name given to the field for input reference purposes.
+- Description
+
+---- Description is a mini paragraph provided to the input field which will display below or above the input field, usually explaining what the field is used for and what information can be added to it. E.g numerics, String and mutli-select dropdowns.
+- Value 
+
+---- Value is the input field default value which can be used to store primary data like, Id and user data.
+- Type [File, text, number, checkbox, textarea,hidden,dropzone,] and more
+
+---- The form field type has multiple types, We will dive into each type and what is required for each type in the Field type section below. 
+- rows [usual for text areas to define the height]
+
+---- A row is used on an input with field type as textarea, to specify how many rows needs to be added for the textarea to help users write long paragraphs easily. 
+- required [true or false]
+
+---- This parameter is for stating if the input field is a required section or not. Its values are always boolean [True or false]
+- id 
+
+---- The input ID parameyer, is an id you wish to give to the input field in order to affect it using JS or Jquery or any custom CSS.
+- min and max 
+
+---- This parameter is for defining the size of input within a field e.g how numbers behave on an input type of number e.g the minimum value a user can add is ["min" => "2"] and ["max"=>"10"] this ensures the correct configuration of the input field. 
+- Steps
+
+---- Steps are part of numbers to state how many increments should the number field use. end step = 2
+- multiple [true]
+
+---- Multiple is used for dropdowns or select to ensure that the input field allows multiple values selection, It takes boolean, true or false
+
+- options [for select type, and add values also]
+
+---- Options is a list of values into an array specifying the values of each select on a drop-down selection. 
+
+
+## Field types
+#### text
+
+#### number
+
+#### checkbox
+
+#### textarea
+
+#### hidden
+
+#### dropzone
+
+#### select
+
+#### file
+
+#### button
+
+#### email
+
+#### password
+
+#### html
 
 ## Code Sample 
 A field can be structured with more context and variables like styles, and settings. And example below has multiple fields defined in a single form.
