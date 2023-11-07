@@ -163,6 +163,7 @@ $left_fields[] = [
 #### dropzone
 
 #### select
+Select values and options have to be passed as an Array same thing with the values.  
 ```
 $field[] = [
 			"type" => "select",
