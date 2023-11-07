@@ -173,10 +173,52 @@ $field[] = [
 			"required" => true,
 		];
 ```
-#### file
 
-#### button
-
+#### Radio
+```
+$right = [[
+			"type" => "radio",
+			"options" => $options,
+			"name" => "access",
+			"value" => $access ?: "admin",
+			"label" => "What level of access should this seat have?",
+			"required" => true,
+		]];
+```
+#### Attachment
+```
+$fields[] = [
+			"class" => "doc_type",
+			"id" => "doc_fill_id",
+			"type" => "select",
+			"name" => "doc_fill_id",
+			"value" => $doc_fill_id,
+			"validation" => [
+				"or" => "doc_type"
+			],
+			"options" => RelationAttachment::getWorkflowDocFillOptions($relation_workflow_id),
+			"label" => [
+				"title" => "Documents generated",
+				"desc" => "Any Word or PDF documents generated in the workflow.",
+			],
+			"dependency" => [
+				"relation_workflow_id" => [
+					"value" => true
+				]
+			]
+		];
+```
+#### URL
+```
+return [
+			"name" => "url",
+			"placeholder" => "https://www.example.com",
+			"title" => "Enter the client website address",
+			"type" => "url",
+			"icon" => Icon::get("ai"),
+			"desc" => "Will automate the ownership and whitelabelling.",
+		];
+```
 #### email
 
 ```
@@ -191,7 +233,17 @@ $fields[] = [
 
 ```
 #### password
-
+```
+$fields[] = [
+			"type" => "password",
+			"name" => "password",
+			"label" => [
+				"title" => "Account password",
+				"desc" => "Enter the password for the <b>{$third_party_account['username']}</b> account to start the sync.",
+			],
+			"desc" => "The password is not stored and will be required for each sync."
+		];
+```
 #### HTML
 ```
 $fields[] = [
@@ -218,7 +270,7 @@ $fields[] = [
 				"col_style" => "max-width: 4.5rem;padding-bottom:1rem;",
 			];
 ```
-### Date
+#### Date
 ```
 $left_fields[] = [
 			"type" => "date",
@@ -230,6 +282,15 @@ $left_fields[] = [
 			"value" => $values['bulk_timesheet_id'] ? $values['sent_dt'] : date("Y-m-d")
 		];
 ```
+#### Time
+```
+$time_field = [
+			"type" => "time",
+			"name" => "sent_dt_time",
+			"value" => $timesheet['sent_dt'] ? date_create($timesheet['sent_dt'])->format("H:i:s") : date("H:i:s")
+		];
+```
+
 
 ## Code Sample 
 A field can be structured with more context and variables like styles, and settings. And example below has multiple fields defined in a single form.
