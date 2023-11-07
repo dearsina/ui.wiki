@@ -63,7 +63,6 @@ It consists of several parameters you can add such as:
 
 ---- Options is a list of values into an array specifying the values of each select on a drop-down selection. 
 
-
 ## Field types
 #### text
 Here is a sample of the text field
@@ -93,42 +92,144 @@ public function userNames()
 #### number
 Here is an example of a numeric input
 ```
-public function idNumber()
-    {
-        $fields[] = [[
-            "name"=>"idNumber",
-            "type"=>"number",
-            "placeholder"=>"Enter ID Number",
-            "required"=>true,
-            "label"=>"idNumber",
-            "id"=>"idNumber",
-            "step"=>"1",
-            "min"=>"13",
-            "max"=>"13",
-        ]];
-
-        return $fields;
-    }
+$left_fields[] = [
+			"icon" => "stopwatch",
+			"type" => "number",
+			"step" => "0.1",
+			"name" => "time",
+			"value" => $values['time'],
+			"label" => [
+				"title" => "Hours",
+				"style" => "font-weight:bold;"
+			],
+			"validation" => [
+				"min" => [
+					"rule" => 0.1,
+					"msg" => "A minimum time of 0.1 hours is required."
+				],
+				"required" => [
+					"rule" => true,
+					"msg" => "Please enter a length of time, in hours."
+				]
+			],
+		];
 ```
 #### checkbox
-
+```
+[
+			"id" => $checkbox_id,
+			"type" => "checkbox",
+			"name" => "seats[{$id}][timecheats]",
+			"class" => "timecheats",
+			"label" => "TimeCheats",
+			"desc" => [
+				"html" => "Enable for this seat",
+				"style" => "margin-top:-.4rem;",
+			],
+			"value" => 1,
+			"checked" => $timecheats,
+			"script" => "$('#{$checkbox_id}').change(function() {calculateAmt();});"
+		]
+```
 #### textarea
-
+```
+[
+			"type" => "textarea",
+			"name" => "desc",
+			"placeholder" => "Describe the intended use of this template.",
+			"value" => $desc,
+			"label" => false,
+			"desc" => "This will not be shared with the email recipient.",
+			"col" => $col,
+		]
+```
 #### hidden
-
+```
+[
+			"id" => $checkbox_id,
+			"type" => "checkbox",
+			"name" => "seats[{$id}][timecheats]",
+			"class" => "timecheats",
+			"label" => "TimeCheats",
+			"desc" => [
+				"html" => "Enable for this seat",
+				"style" => "margin-top:-.4rem;",
+			],
+			"value" => 1,
+			"checked" => $timecheats,
+			"script" => "$('#{$checkbox_id}').change(function() {calculateAmt();});"
+		]
+```
 #### dropzone
 
 #### select
-
+```
+$field[] = [
+			"type" => "select",
+			"options" => $staff_options,
+			"name" => "JobManagerID",
+			"value" => $JobManagerID,
+			"title" => "Manager",
+			"required" => true,
+		];
+```
 #### file
 
 #### button
 
 #### email
 
+```
+$fields[] = [
+			"type" => "email",
+			"name" => "handover_email",
+			"label" => "Email address of the new host",
+			"placeholder" => "Email address",
+			"value" => $handover_email,
+			"desc" => "The new host doesn't have to be a current {$_ENV['title']} user."
+		];
+
+```
 #### password
 
-#### html
+#### HTML
+```
+$fields[] = [
+			"type" => "html",
+			"tag" => "p",
+			"html" => "Once the handover is complete, it cannot be undone."
+		];
+
+$fields[] = [
+				"type" => "html",
+				"row_style" => $row_style,
+				"class" => "float-right",
+				"html" => button::generate([
+					"rel_table" => "guest",
+					"rel_id" => $guest_id,
+					"icon" => "trash",
+					"colour" => "grey",
+					"basic" => true,
+					"size" => "small",
+					"onClick" => $script,
+					"hash" => $hash,
+					"approve" => $approve
+				]),
+				"col_style" => "max-width: 4.5rem;padding-bottom:1rem;",
+			];
+```
+### Date
+```
+$left_fields[] = [
+			"type" => "date",
+			"name" => "sent_dt",
+			"label" => [
+				"title" => "Date",
+				"style" => "font-weight:bold;"
+			],
+			"value" => $values['bulk_timesheet_id'] ? $values['sent_dt'] : date("Y-m-d")
+		];
+```
 
 ## Code Sample 
 A field can be structured with more context and variables like styles, and settings. And example below has multiple fields defined in a single form.
