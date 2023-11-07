@@ -66,9 +66,50 @@ It consists of several parameters you can add such as:
 
 ## Field types
 #### text
+Here is a sample of the text field
+```
+public function userNames()
+    {
+        $fields[] = [[
+            "name"=>"Name",
+            "type"=>"text",
+            "placeholder"=>"Enter first name",
+            "required"=>true,
+            "label"=>"firstname",
+            "id"=>"firstname",
+        ],[
+            "name"=>"Surname",
+            "type"=>"text",
+            "placeholder"=>"Enter lastname",
+            "required"=>true,
+            "label"=>"lastname",
+            "id"=>"firstname",
+        ],
+        ];
 
+        return $fields;
+    }
+```
 #### number
+Here is an example of a numeric input
+```
+public function idNumber()
+    {
+        $fields[] = [[
+            "name"=>"idNumber",
+            "type"=>"number",
+            "placeholder"=>"Enter ID Number",
+            "required"=>true,
+            "label"=>"idNumber",
+            "id"=>"idNumber",
+            "step"=>"1",
+            "min"=>"13",
+            "max"=>"13",
+        ]];
 
+        return $fields;
+    }
+```
 #### checkbox
 
 #### textarea
